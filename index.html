@@ -61,7 +61,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 <style>
 .hero .top{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:56px;align-items:center;padding-top:56px;padding-bottom:48px}
 .who{display:flex;align-items:center;gap:12px}
-.avatar{width:56px;height:56px;border-radius:50%;background:var(--cob);display:grid;place-items:center;font-weight:800;font-size:19px;font-stretch:125%;flex:none;overflow:hidden}
+.avatar{width:72px;height:72px;border-radius:50%;background:var(--cob);display:grid;place-items:center;font-weight:800;font-size:19px;font-stretch:125%;flex:none;overflow:hidden}
 .avatar img{width:100%;height:100%;object-fit:cover}
 .status{display:flex;align-items:center;gap:6px;color:rgba(255,255,255,.65);font-size:14px}
 .dot{width:7px;height:7px;border-radius:50%;background:var(--up);flex:none}
@@ -384,7 +384,7 @@ dialog.closing::backdrop{opacity:0}
 <script>
 {
 const EMAIL="risqi.prat@gmail.com";
-const PHOTO=null; // set to an image data URI to show a headshot
+const PHOTO="photo.jpg"; // set to an image data URI to show a headshot
 const CH=[
   {id:"all",name:"All",label:"all channels",sp:36.1,gm:497.7,r:"14x"},
   {id:"tt",name:"TikTok Shop",label:"TikTok Shop",sp:32.0,gm:454,r:"14x"},
@@ -442,7 +442,7 @@ const RM=matchMedia("(prefers-reduced-motion: reduce)").matches;
 const ICK='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>';
 const ICR='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m9 18 6-6-6-6"/></svg>';
 
-if(PHOTO){$("#avatar").innerHTML='<img alt="" src="'+PHOTO+'">';}
+if(PHOTO){const im=new Image();im.alt="Risqi Fabian Pratama";im.width=72;im.height=72;im.onload=()=>{const a=$("#avatar");a.textContent="";a.appendChild(im)};im.src=PHOTO;}
 
 /* hero chart */
 let cur="all";
